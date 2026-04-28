@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thiệp Cưới Ánh Thùy & Thiện Hưng</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('anhcuoi.jpg') no-repeat center center fixed;
+  background-size: cover;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+}
+
+.container {
+  margin-top: 80px;
+  background: rgba(255,255,255,0.2);
+  padding: 40px;
+  border-radius: 20px;
+  display: inline-block;
+  backdrop-filter: blur(10px);
+}
+
+h1 { font-size: 42px; }
+h2 { font-weight: normal; }
+
+#countdown {
+  font-size: 34px;
+  margin-top: 20px;
+}
+
+/* Hoa + tim */
+.fall {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* Button */
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+<div class="container">
+  <h1>💍 Wedding Invitation 💍</h1>
+  <h2>Ánh Thùy ❤️ Thiện Hưng</h2>
+  <p>25 / 12 / 2026</p>
+
+  <div id="countdown">Đang tải...</div>
+
+  <button onclick="share()">📤 Chia sẻ</button>
+  <br>
+  <button onclick="toggleMusic()">🎵 Bật / Tắt nhạc</button>
+</div>
+
+<!-- Nhạc nền (bạn có thể thay link mp3 khác) -->
+<audio id="music" loop>
+  <source src="nhac.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// ===== ĐẾM NGƯỢC =====
+const weddingDate = new Date("2026-12-25 18:00:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const d = weddingDate - now;
+
+  if (d <= 0) {
+    document.getElementById("countdown").innerHTML = "🎉 Hôm nay là ngày cưới! 🎉";
+    return;
+  }
+
+  const days = Math.floor(d / (1000*60*60*24));
+  const hours = Math.floor((d / (1000*60*60)) % 24);
+  const minutes = Math.floor((d / (1000*60)) % 60);
+  const seconds = Math.floor((d / 1000) % 60);
+
+  document.getElementById("countdown").innerHTML =
+    `${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây`;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ===== HOA RƠI + TIM =====
+function createFall() {
+  const el = document.createElement("div");
+  el.classList.add("fall");
+  el.innerHTML = Math.random() > 0.5 ? "🌸" : "💖";
+
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = (3 + Math.random() * 5) + "s";
+  el.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  document.body.appendChild(el);
+
+  setTimeout(() => el.remove(), 8000);
+}
+setInterval(createFall, 300);
+
+// ===== NHẠC =====
+const music = document.getElementById("music");
+function toggleMusic() {
+  if (music.paused) music.play();
+  else music.pause();
+}
+
+// ===== CHIA SẺ =====
+function share() {
+  if (navigator.share) {
+    navigator.share({
+      title: "Thiệp cưới Ánh Thùy & Thiện Hưng",
+      text: "Cùng đếm ngược ngày cưới 💍",
+      url: window.location.href
+    });
+  } else {
+    alert("Copy link để chia sẻ: " + window.location.href);
+  }
+}
+</script>
+
+</body>
+</html>
